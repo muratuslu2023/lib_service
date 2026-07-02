@@ -1,0 +1,15 @@
+services:
+ lib_db:
+  image: postgres:latest
+  container_name: lib_db_container
+  environment:
+   POSTGRES_USERNAME: murty
+   POSTGRES_PASSWORD: muratsinan
+   POSTGRES_DB: library_db
+  ports:
+   - "5432:5432"
+  volumes:
+   - postgres_data:/var/lib/posgresql/
+
+volumes:
+ postgres_data:
