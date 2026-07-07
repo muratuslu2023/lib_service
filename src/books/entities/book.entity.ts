@@ -1,6 +1,8 @@
 import { BaseEntity, Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity()
+@Entity({
+    name: "BookTable"
+})
 export class BookEntity extends BaseEntity{    
     @PrimaryGeneratedColumn()
     id!: number;
