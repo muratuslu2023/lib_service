@@ -2,9 +2,15 @@ import { Injectable } from '@nestjs/common';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 
+
+
+
+
+
 @Injectable()
 export class BooksService {
   create(createBookDto: CreateBookDto) {
+    //console.log(createBookDto);
     return 'This action adds a new book';
   }
 

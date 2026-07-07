@@ -3,7 +3,7 @@ services:
   image: postgres:latest
   container_name: lib_db_container
   environment:
-   POSTGRES_USERNAME: murty
+   POSTGRES_USER: murty
    POSTGRES_PASSWORD: muratsinan
    POSTGRES_DB: library_db
   ports:
