@@ -9,5 +9,6 @@ import { ContactEntity } from './entities/contact.entity';
   imports: [TypeOrmModule.forFeature([UserEntity, ContactEntity])],
   controllers: [UsersController],
   providers: [UsersService],
+  exports: [UsersService]
 })
 export class UsersModule {}

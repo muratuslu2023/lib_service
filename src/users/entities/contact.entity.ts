@@ -1,5 +1,5 @@
 import { Column, Entity, ForeignKey, JoinColumn, PrimaryGeneratedColumn } from "typeorm";
-import { ManyToOne } from "typeorm/browser";
+import { ManyToOne } from "typeorm";
 import { UserEntity } from "./user.entity";
 
 @Entity({

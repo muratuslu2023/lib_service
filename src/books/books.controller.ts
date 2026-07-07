@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Req, ParseIntPipe, BadRequestException } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Req, ParseIntPipe, BadRequestException, UseGuards } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 import type { Request } from 'express';
+import { AuthGuard } from '@nestjs/passport';
 
 
 const IdValidationPipe = new ParseIntPipe({
@@ -14,17 +15,18 @@ const IdValidationPipe = new ParseIntPipe({
 @Controller('books')
 export class BooksController {
   constructor(private readonly booksService: BooksService) {}
-
+  
+  @UseGuards(AuthGuard('jwt'))  
   @Post()
   create(@Body() createBookDto: CreateBookDto) {
     return this.booksService.create(createBookDto);
   }
-
+  
   @Get()
   findAll() {
     return this.booksService.findAll();
   }
-
+  
   @Get(':id')
   findOne(@Param('id', IdValidationPipe) id: string) {
     return this.booksService.findOne(+id);

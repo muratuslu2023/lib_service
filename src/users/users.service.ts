@@ -1,11 +1,25 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { UserEntity } from './entities/user.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+
+  constructor(@InjectRepository(UserEntity) private readonly userRepository: Repository<UserEntity>) {}
+
+  async create(createUserDto: CreateUserDto) {
+
+    const user = this.userRepository.create({
+      name: createUserDto.name,
+      username: createUserDto.username,
+      password: createUserDto.password,
+      contacts: [createUserDto.contact]
+    })
+
+    return await this.userRepository.save(user);
   }
 
   findAll() {
@@ -22,5 +36,9 @@ export class UsersService {
 
   remove(id: number) {
     return `This action removes a #${id} user`;
+  }
+
+  async findOneByUsername(username: string) : Promise<UserEntity | undefined>{
+    return this.userRepository.findOne({where: { username }})
   }
 }
