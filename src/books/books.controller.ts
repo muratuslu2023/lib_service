@@ -1,8 +1,15 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Req } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Req, ParseIntPipe, BadRequestException } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 import type { Request } from 'express';
+
+
+const IdValidationPipe = new ParseIntPipe({
+  errorHttpStatusCode: 400,
+  exceptionFactory: () => new BadRequestException('The ID must be a valid number!')
+});
+
 
 @Controller('books')
 export class BooksController {
@@ -19,7 +26,7 @@ export class BooksController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', IdValidationPipe) id: string) {
     return this.booksService.findOne(+id);
   }
 

@@ -12,7 +12,7 @@ export class UserEntity {
 
     @Column({
         name: "name",
-        type:"char varying",
+        type:"character varying",
         length: 50,
         nullable: false
     })
@@ -20,7 +20,7 @@ export class UserEntity {
 
     @Column({
         name: "username",
-        type:"varying character",
+        type:"character varying",
         length: 50,
         unique: true,
         nullable: false

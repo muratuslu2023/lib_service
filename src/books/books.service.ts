@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -26,9 +26,9 @@ export class BooksService {
   }
 
   async findOne(id: number) {
-    const book = this.bookRepository.findOneBy({id});
+    const book = await this.bookRepository.findOneBy({id});
     if(!book){
-
+      throw new NotFoundException(`Book with id ${id} not found!`);
     }
     return book;
   }

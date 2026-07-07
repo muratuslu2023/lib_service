@@ -19,7 +19,7 @@ export class ContactEntity{
 
     @Column({
         name: "phone",
-        type: "varying character",
+        type: "character varying",
         length: 15,
         nullable: false
     })
@@ -28,7 +28,7 @@ export class ContactEntity{
 
     @Column({
         name: "email",
-        type: "varying character",
+        type: "character varying",
         length: 50,
         nullable: false
     })
