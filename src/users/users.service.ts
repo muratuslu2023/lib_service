@@ -16,7 +16,7 @@ export class UsersService {
       name: createUserDto.name,
       username: createUserDto.username,
       password: createUserDto.password,
-      contacts: [createUserDto.contact]
+      contact: createUserDto.contact
     })
 
     return await this.userRepository.save(user);

@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { ContactEntity } from "./contact.entity";
 
 @Entity({
@@ -8,7 +8,7 @@ export class UserEntity {
     @PrimaryGeneratedColumn({
         name: "user_id"
     })
-    id!: number;
+    id: number;
 
     @Column({
         name: "name",
@@ -16,7 +16,7 @@ export class UserEntity {
         length: 50,
         nullable: false
     })
-    name!: string;
+    name: string;
 
     @Column({
         name: "username",
@@ -25,21 +25,21 @@ export class UserEntity {
         unique: true,
         nullable: false
     })
-    username!: string;
+    username: string;
 
 
     @Column({
         name: "password",
         type:"text"
     })
-    password!: string;
+    password: string;
 
 
     @CreateDateColumn({
         name: "created_at"
     })
-    createdAt!: Date;
+    createdAt: Date;
 
-    @OneToMany(() => ContactEntity, (contact) => contact.user)
-    contacts!: ContactEntity[];
+    @OneToOne(() => ContactEntity, (contact) => contact.user, {cascade: true})
+    contact: ContactEntity;
 }
