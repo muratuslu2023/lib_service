@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { BookEntity } from './entities/book.entity';
+import { Repository } from 'typeorm';
 
 
 
@@ -9,17 +12,25 @@ import { UpdateBookDto } from './dto/update-book.dto';
 
 @Injectable()
 export class BooksService {
-  create(createBookDto: CreateBookDto) {
-    //console.log(createBookDto);
-    return 'This action adds a new book';
+  constructor(@InjectRepository(BookEntity) private readonly bookRepository: Repository<BookEntity>){
+
   }
 
-  findAll() {
-    return `This action returns all books`;
+  async create(createBookDto: CreateBookDto) {
+    const book = this.bookRepository.create(createBookDto);
+    return await this.bookRepository.save(book);
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} book`;
+  async findAll() : Promise<BookEntity[]> {
+    return this.bookRepository.find();
+  }
+
+  async findOne(id: number) {
+    const book = this.bookRepository.findOneBy({id});
+    if(!book){
+
+    }
+    return book;
   }
 
   update(id: number, updateBookDto: UpdateBookDto) {

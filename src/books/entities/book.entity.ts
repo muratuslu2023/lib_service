@@ -5,27 +5,33 @@ import { BaseEntity, Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } 
 })
 export class BookEntity extends BaseEntity{    
     @PrimaryGeneratedColumn()
-    id!: number;
+    id: number;
 
     @Column({
+        name: "title",
         type: "character varying",
-        length: 50
+        length: 50,
+        nullable: false
     })
-    title!: string;
+    title: string;
 
 
     @Column({
+        name: "author",
         type: "character varying",
-        length: 50
+        length: 50,
+        nullable: false
     })
-    author!: string;
+    author: string;
 
 
     @Column({
-        type:"number",
+        name: "page_count",
+        type:"int",
+        nullable: false
     })
-    pageCount!: number;
+    pageCount: number;
 
     @CreateDateColumn()
-    createdAt!: Date;
+    createdAt: Date;
 }

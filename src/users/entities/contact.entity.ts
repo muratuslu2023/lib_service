@@ -9,32 +9,34 @@ export class ContactEntity{
     @PrimaryGeneratedColumn({
         name: "contact_id"
     })
-    id!: number;
+    id: number;
 
     @ManyToOne(() => UserEntity, (user) => user.contacts)
     @JoinColumn({
         name: "user_id"
     })
-    user!: UserEntity;
+    user: UserEntity;
 
     @Column({
         name: "phone",
         type: "varying character",
-        length: 15
+        length: 15,
+        nullable: false
     })
-    phone!: string;
+    phone: string;
 
 
     @Column({
         name: "email",
         type: "varying character",
-        length: 50
+        length: 50,
+        nullable: false
     })
-    email!: string;
+    email: string;
 
     @Column({
         name: "address",
-        type: "text"
+        type: "text",
     })
-    address!: string;
+    address: string;
 };
